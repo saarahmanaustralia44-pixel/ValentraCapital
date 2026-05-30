@@ -1,0 +1,151 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Valentra Capital design system
+ * Navy + gold + teal premium fintech aesthetic
+ * Headings: Playfair Display | Body: DM Sans
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap");
+
+@theme inline {
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand-specific tokens */
+  --color-navy: var(--navy);
+  --color-navy-elevated: var(--navy-elevated);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-teal: var(--teal);
+  --color-body: var(--body);
+  --color-caption: var(--caption);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Brand palette */
+  --navy: oklch(0.22 0.03 255);          /* #0F1828 */
+  --navy-elevated: oklch(0.26 0.04 280); /* #1A1A2E */
+  --gold: oklch(0.76 0.10 85);           /* #C9A961 */
+  --gold-soft: oklch(0.85 0.07 85);
+  --teal: oklch(0.46 0.07 175);          /* #0D6E56 */
+  --body: oklch(0.93 0.005 270);         /* #E8E8EC */
+  --caption: oklch(0.70 0.01 260);       /* #9CA3AF */
+
+  /* Mapped semantic tokens (dark by default for this brand) */
+  --background: var(--navy);
+  --foreground: oklch(1 0 0);
+  --card: var(--navy-elevated);
+  --card-foreground: oklch(1 0 0);
+  --popover: var(--navy-elevated);
+  --popover-foreground: oklch(1 0 0);
+  --primary: var(--gold);
+  --primary-foreground: oklch(0.18 0.02 255);
+  --secondary: var(--teal);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.30 0.03 260);
+  --muted-foreground: var(--caption);
+  --accent: var(--gold);
+  --accent-foreground: oklch(0.18 0.02 255);
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: var(--gold);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    color: oklch(1 0 0);
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .gold-divider {
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .gold-underline {
+    position: relative;
+  }
+  .gold-underline::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -6px;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .gold-underline:hover::after,
+  .gold-underline[data-active="true"]::after {
+    transform: scaleX(1);
+  }
+
+  /* Animated hero gradient */
+  .hero-gradient {
+    background:
+      radial-gradient(60% 50% at 20% 20%, oklch(0.76 0.10 85 / 0.10), transparent 60%),
+      radial-gradient(50% 60% at 80% 30%, oklch(0.46 0.07 175 / 0.12), transparent 60%),
+      radial-gradient(70% 60% at 50% 100%, oklch(0.30 0.05 260 / 0.6), transparent 70%),
+      var(--navy);
+  }
+  .grid-pattern {
+    background-image:
+      linear-gradient(oklch(1 0 0 / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(1 0 0 / 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+  }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translate3d(0,0,0); }
+    50% { transform: translate3d(0,-12px,0); }
+  }
+  .animate-float-slow { animation: float-slow 9s ease-in-out infinite; }
+}
